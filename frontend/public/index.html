@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Forge</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>Brand Forge</strong>
+      <nav>
+        <a href="#engine">Engine</a>
+        <a href="#studio">Studio</a>
+        <a href="#billing">Credits</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AI marketing platform for venture portfolios</p>
+          <h1>One content engine for Nestafar, Meridian, and every brand you build next.</h1>
+          <p class="lede">Social listening, brand-safe AI drafting, visual/video briefs, approval, scheduling, engagement feedback, and credits-based billing in one multi-tenant system.</p>
+          <div class="actions">
+            <a class="button primary" href="#studio">Open Studio</a>
+            <a class="button secondary" href="#engine">View Architecture</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="engine" class="band">
+        <h2>Six-engine marketing loop</h2>
+        <div class="grid six">
+          <article><span>SLE</span><h3>Social Listening</h3><p>Ingests social, search, RSS, news, and competitor signals.</p></article>
+          <article><span>CSE</span><h3>Segmentation</h3><p>Maps trends to personas, whitespace, and campaign objectives.</p></article>
+          <article><span>CPE</span><h3>Production</h3><p>Generates platform-ready copy with brand voice and evidence gates.</p></article>
+          <article><span>VGE</span><h3>Visuals</h3><p>Creates original image briefs and generated asset workflows.</p></article>
+          <article><span>TCPE</span><h3>Publishing</h3><p>Schedules approved content by platform timing and retries safely.</p></article>
+          <article><span>CEE</span><h3>Engagement</h3><p>Feeds performance, comments, and learning back into prompts.</p></article>
+        </div>
+      </section>
+
+      <section id="studio" class="workspace">
+        <div class="panel auth-panel">
+          <h2>Campaign Studio</h2>
+          <p id="status">Create an account or log in to start.</p>
+          <div class="two">
+            <input id="email" placeholder="email" />
+            <input id="password" type="password" placeholder="password" />
+          </div>
+          <div class="actions">
+            <button id="signup">Sign up</button>
+            <button id="login">Log in</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>New Campaign</h2>
+          <input id="campaignName" value="Nestafar Pre-Launch Authority" />
+          <textarea id="objective">Build authoritative, safe, AI-guided travel demand before OTA launch.</textarea>
+          <button id="createCampaign">Create Campaign</button>
+        </div>
+
+        <div class="panel">
+          <h2>Generate Draft</h2>
+          <select id="campaignSelect"></select>
+          <select id="platform">
+            <option value="linkedin">LinkedIn</option>
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="x">X</option>
+          </select>
+          <input id="topic" value="Spiti Valley properties opening for the season" />
+          <button id="generateDraft">Generate Draft</button>
+        </div>
+
+        <div class="panel">
+          <h2>Social Listening</h2>
+          <input id="signalSource" value="reddit:r/solotravel" />
+          <textarea id="signalText">Spiti route conditions are better this month and solo travelers are planning early.</textarea>
+          <button id="ingestSignal">Ingest Signal</button>
+          <pre id="signalResult"></pre>
+        </div>
+
+        <div class="panel">
+          <h2>Trend & Ideas</h2>
+          <button id="refreshTopics">Refresh Trending Topics</button>
+          <select id="topicSelect"></select>
+          <input id="ideaPersona" value="solo_traveller" />
+          <button id="generateIdeas">Generate Ideas</button>
+          <pre id="ideasResult"></pre>
+        </div>
+
+        <div class="panel">
+          <h2>Publishing Loop</h2>
+          <input id="scheduleText" value="Safety-first Spiti opener with visual proof and direct exploration CTA." />
+          <button id="schedulePost">Schedule Post</button>
+          <button id="publishPost">Publish Last Scheduled</button>
+          <pre id="publishResult"></pre>
+        </div>
+
+        <div id="billing" class="panel">
+          <h2>Credits</h2>
+          <p><strong id="credits">0</strong> credits available</p>
+          <div class="actions">
+            <button id="stripeTopup">Stripe $25</button>
+            <button id="razorpayTopup">Razorpay INR 2500</button>
+          </div>
+          <pre id="paymentResult"></pre>
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>Draft Queue</h2>
+        <div id="drafts" class="drafts"></div>
+      </section>
+
+      <section class="band">
+        <h2>Calendar</h2>
+        <div id="calendar" class="drafts"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

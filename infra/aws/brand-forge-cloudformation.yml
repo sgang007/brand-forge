@@ -1,0 +1,109 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Brand Forge multi-tenant marketing platform foundation.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+  FrontendBucketName:
+    Type: String
+  AssetBucketName:
+    Type: String
+
+Resources:
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref FrontendBucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  AssetBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref AssetBucketName
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  TenantsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+
+  RawSignalsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub brand-forge-${EnvironmentName}-raw-signals
+      VisibilityTimeout: 120
+
+  SegmentedTopicsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub brand-forge-${EnvironmentName}-segmented-topics
+      VisibilityTimeout: 120
+
+  ContentDraftQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub brand-forge-${EnvironmentName}-content-drafts
+      VisibilityTimeout: 300
+
+  ApprovedPostsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub brand-forge-${EnvironmentName}-approved-posts
+      VisibilityTimeout: 300
+
+  ApiSecrets:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub brand-forge/${EnvironmentName}/provider-secrets
+      Description: API keys and OAuth tokens for LLM, payment, and social providers.
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub brand-forge-${EnvironmentName}
+      AutoVerifiedAttributes:
+        - email
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub brand-forge-${EnvironmentName}-web
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+Outputs:
+  TenantTableName:
+    Value: !Ref TenantsTable
+  FrontendBucket:
+    Value: !Ref FrontendBucket
+  AssetBucket:
+    Value: !Ref AssetBucket
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+
